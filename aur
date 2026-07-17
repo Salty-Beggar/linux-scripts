@@ -1,0 +1,29 @@
+#!/bin/python3
+
+import subprocess, os
+from sys import argv
+from os import environ
+
+if (len(argv) == 1):
+    print("You must choose a command!")
+    exit()
+if (len(argv) == 2):
+    print("You must speccify a repository!")
+    exit()
+
+command = argv[1]
+arch_repository = argv[2]
+aur_path = environ['AUR_DIRECTORY']
+os.chdir(aur_path)
+
+match (command):
+    case 'edit':
+        repository_path = os.path.join(aur_path, arch_repository, 'PKGBUILD')
+        subprocess.run(['vim', repository_path])
+    case 'clone':
+        repository_url = f'https://aur.archlinux.org/{arch_repository}.git'
+        subprocess.run(['git', 'clone', f'https://aur.archlinux.org/{arch_repository}.git'])
+    case 'makepkg':
+        repository_path = os.path.join(aur_path, arch_repository)
+        os.chdir(repository_path)
+        subprocess.run(['makepkg', '-s'])
